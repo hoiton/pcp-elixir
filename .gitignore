@@ -30,3 +30,14 @@ erl_crash.dump
 
 # Language Server temporary files.
 .elixir_ls/
+
+# Typst-Output
+*.pdf
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# Editoren
+.vscode/
+.idea/
