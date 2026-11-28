@@ -2,18 +2,18 @@
 // Hauptteil: Die Sprache vorstellen (eure 3 bis 7 Fokuspunkte, inkl. Verweise auf euren Demo-Code)
 
 == Pattern Matching <patternMatching>
-In Elixir ist `=` der Match-Operator. Eine Variable kann nur auf der linken Seite von `=` gebunden werden. 
+In Elixir ist `=` der Match-Operator. Eine Variable kann nur auf der linken Seite von `=` gebunden werden.
 
-```Elixir
+```elixir
 x = 1
-1 = x      # 1
+1 = x      # passt
 2 = x      # ** (MatchError) no match of right hand side value: 1
 ```
 
 === Datenstrukturen zerlegen
-Der Match-Operator eignet sich auch dazu komplexere Datentypen zu zerlegen. So können beispielsweise Musterabgleiche für Tupel durchgeführt werden: 
+Der Match-Operator eignet sich auch dazu komplexere Datentypen zu zerlegen. So können beispielsweise Musterabgleiche für Tupel durchgeführt werden:
 
-```Elixir
+```elixir
 {a, b, c} = {:hello, "world", 42}       # a = :hello, b = "world", c = 42
 {a, b, c} = {:hello, "world"}           # MatchError, Grösse passt nicht
 {:ok, result} = {:ok, 13}               # result = 13
@@ -22,9 +22,9 @@ Der Match-Operator eignet sich auch dazu komplexere Datentypen zu zerlegen. So k
 
 === Pin-Operator `^`
 Variablen können neu gebunden werden. Mit `^` wird stattdessen gegen
-den bestehenden Wert verglichen. 
+den bestehenden Wert verglichen.
 
-```Elixir
+```elixir
 x = 1
 ^x = 2                    # MatchError, entspricht 1 = 2
 {y, ^x} = {2, 1}          # y = 2
@@ -34,21 +34,56 @@ x = 1
 === Beispielcode
 File: `pattern_matching.exs`
 #table(
-columns: (auto, 1fr),
-inset: 8pt,
-stroke: none,
-fill: (_, y) => if calc.odd(y) { rgb("#8847b9").lighten(90%) },
-[*Code*], [*Beschreibung*],
-[*`case Float.parse(input)`*],
-[{amount, ""} passt nur, wenn die ganze Eingabe eine Zahl (float) ist.
-`_` fängt den Rest ab],
-[*Funktionsköpfe von message*],
-[Atom :ok oder :error entscheidet, welche Klausel läuft.
-Klauseln werden von oben nach unten abgearbeitet.],
-[*Guards mit when*],
-[Bedingungen, z.B. `>100`],
+  columns: (auto, 1fr),
+  inset: 8pt,
+  stroke: none,
+  fill: (_, y) => if calc.odd(y) { rgb("#8847b9").lighten(90%) },
+  [*Code*], [*Beschreibung*],
+  [*`case Float.parse(input)`*],
+  [{amount, ""} passt nur, wenn die ganze Eingabe eine Zahl (float) ist.
+    `_` fängt den Rest ab],
+
+  [*Funktionsköpfe von message*],
+  [Atom :ok oder :error entscheidet, welche Klausel läuft.
+    Klauseln werden von oben nach unten abgearbeitet.],
+
+  [*Guards mit when*], [Bedingungen, z.B. `>=100`],
 )
 
 == Enumerables and Streams <enum>
+
+=== Enumerables
+Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen siind *eager*. Die meisten Funktiono erwarten ein enumberable und returnen eine list.
+
+Beispil enumerables: maps, lists, ranges (z.B. `1..10`)
+
+Beispiel Funktionen: map, filter, sum
+
+```elixir
+1..5
+|> Enum.map(&(&1 * 2))            # [2, 4, 6, 8, 10]
+|> Enum.filter(&(&1 > 4))         # [6, 8, 10]
+|> Enum.sum()                     # 24
+```
+
+=== Streams
+Als Alternative zum Modul Enum bietet Elixir das Modul Stream für lazy Operationen. Streams ist selber auch ein Enumerable. Viele Funktionen wie map und filter gibt es auch in Stream.
+
+```elixir
+1..5
+|> Stream.map(&(&1 * 2))
+|> Stream.filter(&(&1 > 4))
+|> Enum.sum()                     # 24
+```
+
+=== Async mit `Task.async_stream`
+Jedes Element wird parallel in einem eigenen Prozess verarbeitet.
+
+```elixir
+1..5
+|> Task.async_stream(fn x -> Process.sleep(1000); x * 2 end)
+|> Enum.map(fn {:ok, wert} -> wert end)   # [2, 4, 6, 8, 10]
+```
+//TODO - Actor Model?
 
 == Macros and Quotes

@@ -1,3 +1,5 @@
+# Beispielcode für pattern matching
+
 defmodule Order do
   def message({:ok, amount}) when amount >= 100,
     do: "order of #{amount} CHF, free shipping"
