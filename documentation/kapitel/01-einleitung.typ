@@ -11,7 +11,7 @@
   align: (left + top, left),
 
   [*Typenmodell*],
-  [stark & dynamisch: Typen werden zur Laufzeit geprüft, aber nie heimlich umgewandelt],
+  [stark, dynamisch: Typen werden zur Laufzeit geprüft, aber nicht umgewandelt],
 
   [*Programmiermodell*],
   [funktional, aber nicht rein \
@@ -23,7 +23,7 @@
 
   [*Entscheidungen*],
   [• Pattern Matching @patternMatching \
-   • keine Schleifen, stattdessen Rekursion oder `Enum` @enum],
+   • keine Schleifen, aber Rekursion oder `Enum` @enum],
 
   [*Datenstrukturen*],
   [Listen · Tupel · Maps · Keyword-Listen · Structs],
