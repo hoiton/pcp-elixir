@@ -4,22 +4,80 @@
 == Actor Model
 
 Das Actor Model ist ein Programmiermodel für nebenläufige und verteilte Systeme.
-Das System besteht dabei aus unabhängigen Actors,  welche nur mittels Messages miteinander kommunizieren (kein shared State).
+Das System besteht dabei aus unabhängigen Actors, welche nur mittels Messages miteinander kommunizieren.
+Die Messages werden Asynchron abgearbeitet, Absender müssen also nicht auf die Verarbeitung warten.
+Die einzelnen Actors haben keinen shared State und können nur ihren eigenen State verändern.
+
+=== Vorteile
+
+- *Nebenläufigkeit:* Actors können unabhängig voneinander ausgeführt
+  werden.
+- *Isolation:* Jeder Actor verwaltet seinen eigenen Zustand. Klassische shared State Race Conditions treten so nicht mehr auf.
+- *Skalierbarkeit:* Actors können auf mehrere Prozessorkerne oder
+  Rechner verteilt werden.
+- *Fehlertoleranz:* Fehler einzelner Actors können isoliert behandelt
+  werden.
+
+=== Nachteile
+
+- *Komplexität:* Die asynchrone Kommunikation erschwert das
+  Nachvollziehen von Programmabläufen.
+- *Debugging:* Fehler können aufgrund der nicht deterministischen
+  Ausführungsreihenfolge schwierig zu reproduzieren sein.
+- *Nachrichtenreihenfolge:* Eine globale Reihenfolge aller Nachrichten
+  ist nicht garantiert.
+- *Überlastung:* Mailboxen können anwachsen, wenn Nachrichten schneller
+  eintreffen, als sie verarbeitet werden.
+- *Konsistenz:* Die Koordination von Zuständen über mehrere Actors
+  hinweg kann anspruchsvoll sein.
+
+=== Actor Model in Elixir
+
+```elixir
+pid = spawn(fn ->
+  receive do
+    {:hello, name} -> IO.puts("Hello #{name}")
+  end
+end)
+
+send(pid, {:hello, "World"})
+```
+
+Die wichtigsten Sprachkonstrukte sind:
+
+- `spawn`: Erzeugt einen neuen Prozess und gibt die Prozess-ID zurück.
+- `send`: Sendet eine Nachricht asynchron.
+- `receive`: Verarbeitet Nachrichten mittels Pattern Matching.
+- `self`: Liefert die eigene Prozess-ID.
+
+Das OTP-Framework erweitert dieses Modell durch standardisierte
+Abstraktionen:
+
+- *GenServer:* Nachrichtenverarbeitung und Zustandsverwaltung.
+- *Supervisor:* Überwachung und Neustart von Prozessen.
+- *Agent:* Einfache Verwaltung eines isolierten Zustands.
+
 
 == Abgrenzung zu Erlang
 
 Elixir basiert auf der Erlang Virtual Machine (BEAM) und teilt viele grundlegende Eigenschaften mit Erlang.
 Beide Sprachen sind funktional, dynamisch typisiert und auf nebenläufige, fehlertolerante und verteilte Systeme ausgelegt.
 
-| Eigenschaft        | Elixir          | Erlang                    |
-| ------------------ | --------------- | ------------------------- |
-| Veröffentlichung   | 2012            | 1986 (Entwicklungsbeginn) |
-| Syntax             | Ruby-inspiriert | Prolog-inspiriert         |
-| Laufzeitumgebung   | BEAM            | BEAM                      |
-| Metaprogrammierung | Makros          | Parse Transforms          |
-| Build-Tool         | Mix             | Rebar3                    |
-| Paketverwaltung    | Hex             | Hex                       |
-| Pipe-Operator      | ✅              | ❌                       |
+#table(
+  columns: 3,
+  align: left,
+  inset: 8pt,
+  stroke: 0.5pt + luma(200),
+  fill: (_, y) => if y == 0 { luma(230) },
+  table.header([*Eigenschaft*], [*Elixir*], [*Erlang*]),
+  [Veröffentlichung], [2012], [1986 (Entwicklungsbeginn)],
+  [Syntax], [Ruby-inspiriert], [Prolog-inspiriert],
+  [Laufzeitumgebung], [BEAM], [BEAM],
+  [Metaprogrammierung], [Makros], [Parse Transforms],
+  [Build-Tool], [Mix], [Rebar3],
+  [Paketverwaltung], [Hex], [Hex],
+  [Pipe-Operator], [✅], [❌],
+)
 
 Elixir bietet eine modernere Syntax sowie zusätzliche Sprachkonstrukte wie den Pipe-Operator und Makros, welche die Entwicklung und Lesbarkeit von Anwendungen erleichtern können.
 
@@ -86,7 +144,7 @@ File: `pattern_matching.exs`
 == Enumerables and Streams <enum>
 
 === Enumerables
-Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen siind *eager*. Die meisten Funktiono erwarten ein enumberable und returnen eine list.
+Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen sind *eager*. Die meisten Funktiono erwarten ein enumberable und returnen eine list.
 
 Beispil enumerables: maps, lists, ranges (z.B. `1..10`)
 
