@@ -1,6 +1,39 @@
 = Fokuspunkte
 // Hauptteil: Die Sprache vorstellen (eure 3 bis 7 Fokuspunkte, inkl. Verweise auf euren Demo-Code)
 
+== Actor Model
+
+Das Actor Model ist ein Programmiermodel für nebenläufige und verteilte Systeme.
+Das System besteht dabei aus unabhängigen Actors,  welche nur mittels Messages miteinander kommunizieren (kein shared State).
+
+== Abgrenzung zu Erlang
+
+Elixir basiert auf der Erlang Virtual Machine (BEAM) und teilt viele grundlegende Eigenschaften mit Erlang.
+Beide Sprachen sind funktional, dynamisch typisiert und auf nebenläufige, fehlertolerante und verteilte Systeme ausgelegt.
+
+| Eigenschaft        | Elixir          | Erlang                    |
+| ------------------ | --------------- | ------------------------- |
+| Veröffentlichung   | 2012            | 1986 (Entwicklungsbeginn) |
+| Syntax             | Ruby-inspiriert | Prolog-inspiriert         |
+| Laufzeitumgebung   | BEAM            | BEAM                      |
+| Metaprogrammierung | Makros          | Parse Transforms          |
+| Build-Tool         | Mix             | Rebar3                    |
+| Paketverwaltung    | Hex             | Hex                       |
+| Pipe-Operator      | ✅              | ❌                       |
+
+Elixir bietet eine modernere Syntax sowie zusätzliche Sprachkonstrukte wie den Pipe-Operator und Makros, welche die Entwicklung und Lesbarkeit von Anwendungen erleichtern können.
+
+Da beide Sprachen auf der BEAM laufen, sind sie vollständig interoperabel. Elixir kann Erlang-Module und deren Funktionen direkt aufrufen:
+
+```elixir
+:math.sqrt(16)
+# 4.0
+```
+
+Elixir ist somit kein Ersatz für Erlang, sondern eine alternative Sprache innerhalb desselben Ökosystems, welche dessen bewährte Infrastruktur und das OTP-Framework nutzt.
+
+== Comprehensions and into-option
+
 == Pattern Matching <patternMatching>
 In Elixir ist `=` der Match-Operator. Eine Variable kann nur auf der linken Seite von `=` gebunden werden.
 
