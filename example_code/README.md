@@ -1,21 +1,21 @@
-# ExampleCode
+# Elixir
 
-**TODO: Add description**
+## Elixir installieren
+Elixir kann gemäss folgender Anleitung installiert werden: [Install Elixir](https://elixir-lang.org/install/)
 
-## Installation
+Getestet wurde mit Elixir 1.20.5 und Erlang/OTP 29.
 
-If [available in Hex](https://hex.pm/docs/publish), the package can be installed
-by adding `example_code` to your list of dependencies in `mix.exs`:
-
-```elixir
-def deps do
-  [
-    {:example_code, "~> 0.1.0"}
-  ]
-end
+# Wöchentliche Übungen
+Elixir Shell starten (in `example_code` Ordner):
+```shell
+iex(.bat) -S mix
 ```
 
-Documentation can be generated with [ExDoc](https://github.com/elixir-lang/ex_doc)
-and published on [HexDocs](https://hexdocs.pm). Once published, the docs can
-be found at <https://hexdocs.pm/example_code>.
-
+Einzelne Übungen ausführen:
+```shell
+iex> Clojure1.aufgabe2a()
+iex> Clojure1.aufgabe2b()
+...
+iex> Clojure2.filter_even([1, 2, 3, 4])
+iex> Clojure2.filter([1, 2, 3, 4, 5, 6], fn x -> x > 3 end)
+```
