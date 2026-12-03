@@ -3,7 +3,7 @@
 #show: doku.with(
   title: [Elixir],
   subtitle: [PCP - Teamarbeit],
-  authors: ("Tim Scheiber", "Laura Grüter"),
+  authors: ("Laura Grüter", "Tim Scheiber"),
   accent: rgb("#8847b9"),
   toc: true,
 )
