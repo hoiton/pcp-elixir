@@ -22,7 +22,7 @@ iex> Clojure2.filter([1, 2, 3, 4, 5, 6], fn x -> x > 3 end)
 
 # Elixir-Demo zur Live-Abstimmung (Actor Model/Erlang interoperabilität)
 
-Ein Elixir-Prozess zählt drei Stimmen. Eine davon wird in Elixir abgegeben, zwei über ein Erlang-Modul. Anschliessend zeigt die Demo alle Stimmen und filtert die Sprachen mit mindestens zwei Stimmen.
+Ein Elixir-Prozess zählt drei Stimmen. Eine davon wird in Elixir abgegeben, zwei über ein Erlang-Modul. Anschliessend zeigt die Demo den Stimmenstand pro Sprache.
 
 ## Starten
 

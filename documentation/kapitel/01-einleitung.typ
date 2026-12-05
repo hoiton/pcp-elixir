@@ -10,23 +10,20 @@
   fill: (_, y) => if calc.odd(y) { rgb("#8847b9").lighten(90%) },
   align: (left + top, left),
 
-  [*Typenmodell*],
-  [stark, dynamisch: Typen werden zur Laufzeit geprüft, aber nicht umgewandelt],
+  [*Typenmodell*], [stark, dynamisch: Typen werden zur Laufzeit geprüft, aber nicht umgewandelt],
 
   [*Programmiermodell*],
   [funktional, aber nicht rein \
-   • Seiteneffekte wie `IO.puts` erlaubt \
-   • Actor Model für Nebenläufigkeit],
+    • Seiteneffekte wie `IO.puts` erlaubt \
+    • Actor Model für Nebenläufigkeit],
 
-  [*Programmablauf*],
-  [Kompiliert zu Bytecode, läuft auf der BEAM (Erlang VM)],
+  [*Programmablauf*], [Kompiliert zu Bytecode, läuft auf der BEAM (Erlang VM)],
 
   [*Entscheidungen*],
   [• Pattern Matching @patternMatching \
-   • keine Schleifen, aber Rekursion oder `Enum` @enum],
+    • keine Schleifen, aber Rekursion oder `Enum` @enum],
 
-  [*Datenstrukturen*],
-  [Listen · Tupel · Maps · Keyword-Listen · Structs],
+  [*Datenstrukturen*], [Listen · Tupel · Maps · Keyword-Listen · Structs],
 )
 
 
@@ -45,3 +42,5 @@
   #v(0.3em)
   #text(size: 0.9em, style: "italic")[→ Elixir-Prozesse im Actor Model @actor]
 ]
+
+== Hot code reload???

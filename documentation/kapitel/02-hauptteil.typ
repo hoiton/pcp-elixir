@@ -90,7 +90,35 @@ Da beide Sprachen auf der BEAM laufen, sind sie vollständig interoperabel. Elix
 
 Elixir ist somit kein Ersatz für Erlang, sondern eine alternative Sprache innerhalb desselben Ökosystems, welche dessen bewährte Infrastruktur und das OTP-Framework nutzt.
 
-== Comprehensions and into-option
+== Comprehensions und `into`-Option
+
+Comprehensions in Elixir sind Syntactic Sugar für Operationen wie
+`Enum.map`, `Enum.filter` und `Enum.flat_map`. Sie werden eager ausgewertet
+und sammeln ihre Ergebnisse standardmässig in einer Liste.
+
+```elixir
+for n <- 1..6, rem(n, 2) == 0, do: n * n
+# [4, 16, 36]
+```
+
+Der Generator `n <- 1..6` bindet jede Zahl an `n`. Der Filter
+`rem(n, 2) == 0` lässt nur gerade Zahlen durch.
+Anschliessend wird im do Block das Quadrat der Zahl berechnet.
+
+Comprehensions unterstützen weitere Möglichkeiten:
+- Mehrere Generatoren: Verschachtelte Iterationen, ähnlich wie `Enum.flat_map`.
+- Mehrere Filter und Pattern Matching in Generatoren.
+- `into:` Sammelt Ergebnisse in anderen Datenstrukturen, z. B. Maps oder Bitstrings.
+- `uniq: true` Entfernt doppelte Ergebnisse.
+- `reduce:` Fasst Ergebnisse mithilfe eines Akkumulators zusammen, ähnlich wie `Enum.reduce`.
+
+Mit `into: %{}` und einem Tupel `{schlüssel, wert}` als Ergebnis
+lassen sich beispielsweise die Quadrate in einer Map sammeln:
+
+```elixir
+for n <- 1..6, rem(n, 2) == 0, into: %{} do: {n, n * n}
+# %{2 => 4, 4 => 16, 6 => 36}
+```
 
 == Pattern Matching <patternMatching>
 In Elixir ist `=` der Match-Operator. Eine Variable kann nur auf der linken Seite von `=` gebunden werden.
