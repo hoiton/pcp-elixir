@@ -1,7 +1,7 @@
 = Fokuspunkte
 // Hauptteil: Die Sprache vorstellen (eure 3 bis 7 Fokuspunkte, inkl. Verweise auf euren Demo-Code)
 
-== Actor Model
+== Actor Model <actor>
 
 Das Actor Model ist ein Programmiermodel für nebenläufige und verteilte Systeme.
 Das System besteht dabei aus unabhängigen Actors, welche nur mittels Messages miteinander kommunizieren.
@@ -112,7 +112,7 @@ Der Match-Operator eignet sich auch dazu komplexere Datentypen zu zerlegen. So k
 ```
 
 === Pin-Operator `^`
-Variablen können neu gebunden werden. Mit `^` wird stattdessen gegen
+Variablen können neu gebunden werden. Mit `^` wird gegen
 den bestehenden Wert verglichen.
 
 ```elixir
@@ -124,29 +124,13 @@ x = 1
 
 === Beispielcode
 File: `pattern_matching.exs`
-#table(
-  columns: (auto, 1fr),
-  inset: 8pt,
-  stroke: none,
-  fill: (_, y) => if calc.odd(y) { rgb("#8847b9").lighten(90%) },
-  [*Code*], [*Beschreibung*],
-  [*`case Float.parse(input)`*],
-  [{amount, ""} passt nur, wenn die ganze Eingabe eine Zahl (float) ist.
-    `_` fängt den Rest ab],
-
-  [*Funktionsköpfe von message*],
-  [Atom :ok oder :error entscheidet, welche Klausel läuft.
-    Klauseln werden von oben nach unten abgearbeitet.],
-
-  [*Guards mit when*], [Bedingungen, z.B. `>=100`],
-)
 
 == Enumerables and Streams <enum>
 
 === Enumerables
 Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen sind *eager*. Die meisten Funktiono erwarten ein enumberable und returnen eine list.
 
-Beispil enumerables: maps, lists, ranges (z.B. `1..10`)
+Beispiel enumerables: maps, lists, ranges (z.B. `1..10`)
 
 Beispiel Funktionen: map, filter, sum
 
@@ -158,7 +142,7 @@ Beispiel Funktionen: map, filter, sum
 ```
 
 === Streams
-Als Alternative zum Modul Enum bietet Elixir das Modul Stream für lazy Operationen. Streams ist selber auch ein Enumerable. Viele Funktionen wie map und filter gibt es auch in Stream.
+Als Alternative zum Modul Enum bietet Elixir das Modul Stream für *lazy* Operationen. Streams ist selber auch ein Enumerable. Viele Funktionen wie map und filter gibt es auch in Stream.
 
 ```elixir
 1..5
@@ -166,6 +150,9 @@ Als Alternative zum Modul Enum bietet Elixir das Modul Stream für lazy Operatio
 |> Stream.filter(&(&1 > 4))
 |> Enum.sum()                     # 24
 ```
+
+=== Beispielcode
+File: `enumereables_streams.exs`
 
 === Async mit `Task.async_stream`
 Jedes Element wird parallel in einem eigenen Prozess verarbeitet.
@@ -175,6 +162,29 @@ Jedes Element wird parallel in einem eigenen Prozess verarbeitet.
 |> Task.async_stream(fn x -> Process.sleep(1000); x * 2 end)
 |> Enum.map(fn {:ok, wert} -> wert end)   # [2, 4, 6, 8, 10]
 ```
-//TODO - Actor Model?
 
 == Macros and Quotes
+Macros laufen beim Kompilieren, bekommen Code als Eingabe und geben neuen Code zurück. Dieser neue Code wird im Programm ausgeführt. Gemäss Elixir Dokumentation soll die Macros-Programmierung nur als letzte Möglichkeit gewählt werden.
+
+In Elixir sind viele Funktionen in Elixir geschrieben und oft auch als Macros. Das bedeutet, dass Entwickler:innen die Sprache an ihre Domäne anpassen können.
+
+Elixir übersetzt intern jeden Code in eine interne Baumstruktur. Ein Funktionsaufruf wird zu einem Tupel mit drei Elementen (es gibt Ausnahmen, die hier nicht weiter beschrieben werden).
+
+```ex
+{:sum, [], [1, 2, 3]}
+#  │     │      └── die Argumente
+#  │     └── Metadaten (z. B. Zeilennummer), hier leer
+#  └── der Funktionsname als Atom
+```
+
+=== Quote und unquote
+
+Quote und unquote sind die Grundlage für Macros. Quoting liefert die interne Struktur eines Stück Elixir Codes. Mit unquoting kann man einen Wert in gequoteten Code einsetzen. In Quote wird nichts ausgewertet, mit unquote sagt man quasi "nimm den Wert".
+
+=== Beispielcode
+File: `macros.exs`
+
+
+
+
+

@@ -43,5 +43,5 @@
   Tausende kleine, unabhängige Helfer, die nur durch Rufen miteinander reden.
   Fällt einer um, macht der Rest weiter.
   #v(0.3em)
-  #text(size: 0.9em, style: "italic")[→ Elixir-Prozesse im Actor Model]
+  #text(size: 0.9em, style: "italic")[→ Elixir-Prozesse im Actor Model @actor]
 ]
