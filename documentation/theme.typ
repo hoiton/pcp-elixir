@@ -4,6 +4,7 @@
   authors: ("Autor",),
   date: datetime.today().display("[day padding:zero]. [month repr:short]. [year repr:full]"),
   accent: rgb("#8847b9"),
+  logo: none,
   toc: true,
   body,
 ) = {
@@ -32,6 +33,12 @@
   // ─── Titelseite ───
   page(margin: 2.5cm)[
     #v(1fr)
+
+    #if logo != none [
+      #align(left, logo)
+      #v(1.5em)
+    ]
+
     #block(fill: accent, width: 100%, inset: 1.5em, radius: 4pt)[
       #set text(fill: white)
       #text(size: 28pt, weight: "bold", title)

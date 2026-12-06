@@ -45,7 +45,7 @@ send(pid, {:hello, "World"})
 
 Die wichtigsten Sprachkonstrukte sind:
 
-- `spawn`: Erzeugt einen neuen Prozess und gibt die Prozess-ID zurück.
+- `spawn`: Erzeugt einen neuen Prozess und gibt die Prozess-ID zurück. Im Gegensatz zu Betriebssystemprozessen sind Elixir-Prozesse sehr leichtgewichtig, sodass Hunderttausende Prozesse gleichzeitig existieren können.
 - `send`: Sendet eine Nachricht asynchron.
 - `receive`: Verarbeitet Nachrichten mittels Pattern Matching.
 - `self`: Liefert die eigene Prozess-ID.
@@ -72,7 +72,6 @@ Beide Sprachen sind funktional, dynamisch typisiert und auf nebenläufige, fehle
   table.header([*Eigenschaft*], [*Elixir*], [*Erlang*]),
   [Veröffentlichung], [2012], [1986 (Entwicklungsbeginn)],
   [Syntax], [Ruby-inspiriert], [Prolog-inspiriert],
-  [Laufzeitumgebung], [BEAM], [BEAM],
   [Metaprogrammierung], [Makros], [Parse Transforms],
   [Build-Tool], [Mix], [Rebar3],
   [Paketverwaltung], [Hex], [Hex],
@@ -81,12 +80,7 @@ Beide Sprachen sind funktional, dynamisch typisiert und auf nebenläufige, fehle
 
 Elixir bietet eine modernere Syntax sowie zusätzliche Sprachkonstrukte wie den Pipe-Operator und Makros, welche die Entwicklung und Lesbarkeit von Anwendungen erleichtern können.
 
-Da beide Sprachen auf der BEAM laufen, sind sie vollständig interoperabel. Elixir kann Erlang-Module und deren Funktionen direkt aufrufen:
-
-```elixir
-:math.sqrt(16)
-# 4.0
-```
+Da beide Sprachen auf der BEAM laufen, sind sie vollständig interoperabel. Elixir kann Erlang-Module und deren Funktionen direkt aufrufen.
 
 Elixir ist somit kein Ersatz für Erlang, sondern eine alternative Sprache innerhalb desselben Ökosystems, welche dessen bewährte Infrastruktur und das OTP-Framework nutzt.
 

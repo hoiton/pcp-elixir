@@ -5,6 +5,7 @@
   subtitle: [PCP - Teamarbeit],
   authors: ("Laura Grüter", "Tim Scheiber"),
   accent: rgb("#8847b9"),
+  logo: image("../assets/elixir.svg", width: 10cm),
   toc: true,
 )
 
