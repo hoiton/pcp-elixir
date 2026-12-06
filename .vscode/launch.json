@@ -7,15 +7,7 @@
       "request": "launch",
       "projectDir": "${workspaceFolder}/example_code",
       "task": "run",
-      "taskArgs": ["demo.exs"]
-    },
-    {
-      "name": "Run ExampleCode.hello()",
-      "type": "mix_task",
-      "request": "launch",
-      "projectDir": "${workspaceFolder}/example_code",
-      "task": "run",
-      "taskArgs": ["-e", "IO.inspect(ExampleCode.hello())"]
+      "taskArgs": ["scripts/demo.exs"]
     }
   ]
 }

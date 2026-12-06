@@ -145,7 +145,7 @@ x = 1
 ```
 
 === Beispielcode
-File: `pattern_matching.exs`
+File: `example_code/scripts/pattern_matching.exs`
 
 == Enumerables and Streams <enum>
 
@@ -174,7 +174,7 @@ Als Alternative zum Modul Enum bietet Elixir das Modul Stream für *lazy* Operat
 ```
 
 === Beispielcode
-File: `enumereables_streams.exs`
+File: `example_code/scripts/enumerables_streams.exs`
 
 === Async mit `Task.async_stream`
 Jedes Element wird parallel in einem eigenen Prozess verarbeitet.
@@ -204,7 +204,7 @@ Elixir übersetzt intern jeden Code in eine interne Baumstruktur. Ein Funktionsa
 Quote und unquote sind die Grundlage für Macros. Quoting liefert die interne Struktur eines Stück Elixir Codes. Mit unquoting kann man einen Wert in gequoteten Code einsetzen. In Quote wird nichts ausgewertet, mit unquote sagt man quasi "nimm den Wert".
 
 === Beispielcode
-File: `macros.exs`
+File: `example_code/scripts/macros.exs`
 
 
 
