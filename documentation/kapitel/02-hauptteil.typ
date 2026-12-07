@@ -1,3 +1,4 @@
+#pagebreak()
 = Fokuspunkte
 // Hauptteil: Die Sprache vorstellen (eure 3 bis 7 Fokuspunkte, inkl. Verweise auf euren Demo-Code)
 
@@ -5,7 +6,7 @@
 
 Das Actor Model ist ein Programmiermodel für nebenläufige und verteilte Systeme.
 Das System besteht dabei aus unabhängigen Actors, welche nur mittels Messages miteinander kommunizieren.
-Die Messages werden Asynchron abgearbeitet, Absender müssen also nicht auf die Verarbeitung warten.
+Die Messages werden asynchron abgearbeitet, Absender müssen also nicht auf die Verarbeitung warten.
 Die einzelnen Actors haben keinen shared State und können nur ihren eigenen State verändern.
 
 === Vorteile
@@ -46,7 +47,7 @@ Abstraktionen:
 - *Supervisor:* Überwachung und Neustart von Prozessen.
 - *Agent:* Einfache Verwaltung eines isolierten Zustands.
 
-
+#pagebreak()
 == Abgrenzung zu Erlang
 
 Elixir basiert auf der Erlang Virtual Machine (BEAM) und teilt viele grundlegende Eigenschaften mit Erlang.
@@ -103,77 +104,28 @@ for n <- 1..6, rem(n, 2) == 0, into: %{} do: {n, n * n}
 # %{2 => 4, 4 => 16, 6 => 36}
 ```
 
+#pagebreak()
 == Pattern Matching <patternMatching>
 In Elixir ist `=` der Match-Operator. Eine Variable kann nur auf der linken Seite von `=` gebunden werden.
-
-```elixir
-x = 1
-1 = x      # passt
-2 = x      # ** (MatchError) no match of right hand side value: 1
-```
-
-=== Datenstrukturen zerlegen
-Der Match-Operator eignet sich auch dazu komplexere Datentypen zu zerlegen. So können beispielsweise Musterabgleiche für Tupel durchgeführt werden:
-
-```elixir
-{a, b, c} = {:hello, "world", 42}       # a = :hello, b = "world", c = 42
-{a, b, c} = {:hello, "world"}           # MatchError, Grösse passt nicht
-{:ok, result} = {:ok, 13}               # result = 13
-{:ok, result} = {:error, :oops}         # MatchError, :ok passt nicht
-```
-
-=== Pin-Operator `^`
-Variablen können neu gebunden werden. Mit `^` wird gegen
-den bestehenden Wert verglichen.
-
-```elixir
-x = 1
-^x = 2                    # MatchError, entspricht 1 = 2
-{y, ^x} = {2, 1}          # y = 2
-{y, ^x} = {2, 2}          # MatchError
-```
-
-=== Beispielcode
-File: `example_code/scripts/pattern_matching.exs`
+Für das pattern matching wird kein switch wie in java benötigt. Klauseln werden von oben anch unten abgearbeitet. Im Skript unter `example_code/scripts/pattern_matching.exs` kann das pattern matching anhand eines Bestellbeispiels nachvollzogen werden.
 
 == Enumerables and Streams <enum>
 
-=== Enumerables
-Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen sind *eager*. Die meisten Funktiono erwarten ein enumberable und returnen eine list.
+Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen sind *eager*. Die meisten Funktionen erwarten ein enumberable und returnen eine list.
 
-Beispiel enumerables: maps, lists, ranges (z.B. `1..10`)
+- Beispiel Enumerables: maps, lists, ranges (z.B. `1..10`)
+- Beispiel Funktionen: map, filter, sum
 
-Beispiel Funktionen: map, filter, sum
-
-```elixir
-1..5
-|> Enum.map(&(&1 * 2))            # [2, 4, 6, 8, 10]
-|> Enum.filter(&(&1 > 4))         # [6, 8, 10]
-|> Enum.sum()                     # 24
-```
-
-=== Streams
 Als Alternative zum Modul Enum bietet Elixir das Modul Stream für *lazy* Operationen. Streams ist selber auch ein Enumerable. Viele Funktionen wie map und filter gibt es auch in Stream.
 
-```elixir
-1..5
-|> Stream.map(&(&1 * 2))
-|> Stream.filter(&(&1 > 4))
-|> Enum.sum()                     # 24
-```
+Im Skript `example_code/scripts/enumerables_streams.exs` sind Enumerables und Streams abgebildet. 
 
-=== Beispielcode
-File: `example_code/scripts/enumerables_streams.exs`
-
-=== Async mit `Task.async_stream`
-Jedes Element wird parallel in einem eigenen Prozess verarbeitet.
-
+Asynchrone Tasks können mit `Task.async_stream` ausgeführt werden. 
 ```elixir
 1..5
 |> Task.async_stream(fn x -> Process.sleep(1000); x * 2 end)
 |> Enum.map(fn {:ok, wert} -> wert end)   # [2, 4, 6, 8, 10]
 ```
-
 == Macros and Quotes
 Macros laufen beim Kompilieren, bekommen Code als Eingabe und geben neuen Code zurück. Dieser neue Code wird im Programm ausgeführt. Gemäss Elixir Dokumentation soll die Macros-Programmierung nur als letzte Möglichkeit gewählt werden.
 
@@ -193,7 +145,7 @@ Elixir übersetzt intern jeden Code in eine interne Baumstruktur. Ein Funktionsa
 Quote und unquote sind die Grundlage für Macros. Quoting liefert die interne Struktur eines Stück Elixir Codes. Mit unquoting kann man einen Wert in gequoteten Code einsetzen. In Quote wird nichts ausgewertet, mit unquote sagt man quasi "nimm den Wert".
 
 === Beispielcode
-File: `example_code/scripts/macros.exs`
+Im Script `example_code/scripts/macros.exs`
 
 
 

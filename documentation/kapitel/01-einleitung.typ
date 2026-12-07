@@ -12,7 +12,7 @@ Damit profitiert die vergleichsweise junge Sprache Elixir von einer jahrzehntela
 
 #table(
   columns: (auto, 1fr),
-  inset: 8pt,
+  inset: 7pt,
   stroke: none,
   fill: (_, y) => if calc.odd(y) { rgb("#8847b9").lighten(90%) },
   align: (left + top, left),

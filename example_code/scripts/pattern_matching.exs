@@ -1,7 +1,7 @@
 # Beispielcode für pattern matching
 # case Float.parse(input): {amount} passt nur, wenn die ganze Eingabe eine Zahl(float
 # ist. _ fängt den Rest ab
-# Atom :ok oder : error entscheidet, welche Klausel läuft
+# Atom :ok oder :error entscheidet, welche Klausel läuft
 # Klauseln werden von oben nach unten abgearbeitet
 # Guards when für Bedingungen z.B. >= 100
 
