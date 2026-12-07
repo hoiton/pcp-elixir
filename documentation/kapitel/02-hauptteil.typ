@@ -20,28 +20,17 @@ Die einzelnen Actors haben keinen shared State und können nur ihren eigenen Sta
 
 === Nachteile
 
-- *Komplexität:* Die asynchrone Kommunikation erschwert das
-  Nachvollziehen von Programmabläufen.
-- *Debugging:* Fehler können aufgrund der nicht deterministischen
-  Ausführungsreihenfolge schwierig zu reproduzieren sein.
-- *Nachrichtenreihenfolge:* Eine globale Reihenfolge aller Nachrichten
-  ist nicht garantiert.
-- *Überlastung:* Mailboxen können anwachsen, wenn Nachrichten schneller
-  eintreffen, als sie verarbeitet werden.
-- *Konsistenz:* Die Koordination von Zuständen über mehrere Actors
-  hinweg kann anspruchsvoll sein.
+- *Komplexität und Debugging:* Asynchrone Kommunikation und
+  nicht deterministische Ausführungsreihenfolgen erschweren
+  das Nachvollziehen und Reproduzieren von Fehlern.
+- *Überlastung:* Mailboxen können bei zu vielen Nachrichten anwachsen.
+- *Konsistenz:* Die Koordination von Zuständen über mehrere
+  Actors hinweg kann anspruchsvoll sein.
 
 === Actor Model in Elixir
 
-```elixir
-pid = spawn(fn ->
-  receive do
-    {:hello, name} -> IO.puts("Hello #{name}")
-  end
-end)
-
-send(pid, {:hello, "World"})
-```
+Das Beispiel der Live-Abstimmung zeigt das Actor Model in Elixir sowie die Interoperabilität mit Erlang.
+Die Demo lässt sich im Ordner `example_code` mit `mix run scripts/live_abstimmung.exs` starten.
 
 Die wichtigsten Sprachkonstrukte sind:
 
@@ -66,11 +55,11 @@ Beide Sprachen sind funktional, dynamisch typisiert und auf nebenläufige, fehle
 #table(
   columns: 3,
   align: left,
-  inset: 8pt,
+  inset: 4pt,
   stroke: 0.5pt + luma(200),
   fill: (_, y) => if y == 0 { luma(230) },
   table.header([*Eigenschaft*], [*Elixir*], [*Erlang*]),
-  [Veröffentlichung], [2012], [1986 (Entwicklungsbeginn)],
+  [Entwicklungsbeginn], [2011], [1986],
   [Syntax], [Ruby-inspiriert], [Prolog-inspiriert],
   [Metaprogrammierung], [Makros], [Parse Transforms],
   [Build-Tool], [Mix], [Rebar3],
@@ -78,17 +67,18 @@ Beide Sprachen sind funktional, dynamisch typisiert und auf nebenläufige, fehle
   [Pipe-Operator], [✅], [❌],
 )
 
-Elixir bietet eine modernere Syntax sowie zusätzliche Sprachkonstrukte wie den Pipe-Operator und Makros, welche die Entwicklung und Lesbarkeit von Anwendungen erleichtern können.
+Elixir bietet eine modernere Syntax sowie zusätzliche Sprachkonstrukte
+wie den Pipe-Operator und Makros.
 
-Da beide Sprachen auf der BEAM laufen, sind sie vollständig interoperabel. Elixir kann Erlang-Module und deren Funktionen direkt aufrufen.
-
-Elixir ist somit kein Ersatz für Erlang, sondern eine alternative Sprache innerhalb desselben Ökosystems, welche dessen bewährte Infrastruktur und das OTP-Framework nutzt.
+Beide Sprachen sind interoperabel. Elixir kann Erlang-Module direkt
+nutzen und profitiert dadurch von dessen bewährtem Ökosystem
+und dem OTP-Framework.
 
 == Comprehensions und `into`-Option
 
-Comprehensions in Elixir sind Syntactic Sugar für Operationen wie
-`Enum.map`, `Enum.filter` und `Enum.flat_map`. Sie werden eager ausgewertet
-und sammeln ihre Ergebnisse standardmässig in einer Liste.
+Comprehensions kombinieren Operationen wie `Enum.map`,
+`Enum.filter` und `Enum.flat_map`. Sie werden eager ausgewertet
+und liefern standardmässig eine Liste.
 
 ```elixir
 for n <- 1..6, rem(n, 2) == 0, do: n * n
@@ -100,11 +90,10 @@ Der Generator `n <- 1..6` bindet jede Zahl an `n`. Der Filter
 Anschliessend wird im do Block das Quadrat der Zahl berechnet.
 
 Comprehensions unterstützen weitere Möglichkeiten:
-- Mehrere Generatoren: Verschachtelte Iterationen, ähnlich wie `Enum.flat_map`.
-- Mehrere Filter und Pattern Matching in Generatoren.
-- `into:` Sammelt Ergebnisse in anderen Datenstrukturen, z. B. Maps oder Bitstrings.
-- `uniq: true` Entfernt doppelte Ergebnisse.
-- `reduce:` Fasst Ergebnisse mithilfe eines Akkumulators zusammen, ähnlich wie `Enum.reduce`.
+- Mehrere Generatoren, Filter und Pattern Matching.
+- `into:` Sammelt Ergebnisse in anderen Datenstrukturen.
+- `uniq: true`: Entfernt Duplikate.
+- `reduce:` Aggregiert Ergebnisse mittels Akkumulator.
 
 Mit `into: %{}` und einem Tupel `{schlüssel, wert}` als Ergebnis
 lassen sich beispielsweise die Quadrate in einer Map sammeln:

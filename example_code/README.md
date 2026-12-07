@@ -34,4 +34,4 @@ Ein Elixir-Prozess zählt drei Stimmen. Eine davon wird in Elixir abgegeben, zwe
 ## Starten
 
 - **VS Code:** Erweiterung `ElixirLS` installieren. Unter *Run and Debug* die Konfiguration **Fokuspunkte – Live-Abstimmung** auswählen und ausführen. Die Ausgabe erscheint in der Debugkonsole.
-- **Terminal:** Im Ordner `example_code` den Befehl `mix run scripts/demo.exs` ausführen.
+- **Terminal:** Im Ordner `example_code` den Befehl `mix run scripts/live_abstimmung.exs` ausführen.
