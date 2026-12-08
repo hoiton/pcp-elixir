@@ -32,7 +32,7 @@ Damit profitiert die vergleichsweise junge Sprache Elixir von einer jahrzehntela
   [• Pattern Matching @patternMatching \
     • keine Schleifen, aber Rekursion oder `Enum` @enum],
 
-  [*Datenstrukturen*], [Listen · Tupel · Maps · Keyword-Listen · Structs],
+  [*Datenstrukturen*], [Listen, Tupel, Maps, Keyword-Listen, Structs],
 
   [*Nebenläufigkeit*],
   [Actor Model mit leichtgewichtigen, isolierten
@@ -54,7 +54,7 @@ Damit profitiert die vergleichsweise junge Sprache Elixir von einer jahrzehntela
   #text(weight: "bold", fill: rgb("#8847b9"))[🎬 Filmfigur: Die Minions]
   #v(0.3em)
   Tausende kleine, unabhängige Helfer, die nur durch Rufen miteinander reden.
-  Ein einzelner Minion kann nicht sehr stark, durch die schiere Anzahl werden sie aber extrem Leistungsfähig.
+  Ein einzelner Minion ist nicht sehr stark, durch ihre schiere Anzahl werden sie aber extrem Leistungsfähig.
   Fällt einer um, macht der Rest weiter.
   #v(0.3em)
   #text(size: 0.9em, style: "italic")[→ Elixir-Prozesse im Actor Model @actor]

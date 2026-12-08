@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 220">
+  <title>Minions schicken ihre Stimmen an einen Helfer mit Strichliste</title>
+  <defs>
+    <g id="helfer" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="44" cy="126" rx="40" ry="5" fill="#ded4e7"/>
+      <path d="M34 108v12h-7m28-12v12h8" stroke="#36404c" fill="none" stroke-width="10"/>
+      <path d="M22 72 12 90m53-18 14-9" stroke="#edba38" fill="none" stroke-width="9"/>
+      <path d="m12 90-2 3m69-30 3-3" stroke="#36404c" stroke-width="8"/>
+      <rect x="19" y="18" width="50" height="95" rx="25" fill="#ffd451"/>
+      <path d="M19 85h50v9q0 19-25 19T19 94z" fill="#436c90"/>
+      <path d="M22 75 35 88h18l14-13" fill="none" stroke="#436c90" stroke-width="5"/>
+      <path d="M35 86h18v9q-9 9-18 0z" fill="#355776"/>
+      <path d="M19 52h50" stroke="#36404c" stroke-width="7"/>
+      <circle cx="45" cy="52" r="14" fill="#fff" stroke="#8c96a3" stroke-width="5"/>
+      <circle cx="49" cy="52" r="5" fill="#594631"/>
+      <circle cx="50" cy="50" r="1.5" fill="white"/>
+      <path d="M39 71q7 6 14-2" stroke="#70552c" fill="none" stroke-width="2.5"/>
+      <path d="M40 19q0-6-6-9m12 8q2-5 7-7" stroke="#36404c" fill="none" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="718" height="218" rx="17" fill="#f6f1f8"/>
+  <use xlink:href="#helfer" transform="translate(41 87) scale(.78)"/>
+  <use xlink:href="#helfer" transform="translate(94 25) scale(1.08)"/>
+  <use xlink:href="#helfer" transform="translate(159 87) scale(.78)"/>
+  <path d="M248 108h188m-12-10 13 10-13 10" stroke="#8655a1" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="313" y="88" width="51" height="40" rx="6" fill="white" stroke="#67378b" stroke-width="3"/>
+  <path d="m315 92 24 19 23-19" fill="none" stroke="#67378b" stroke-linejoin="round" stroke-width="2.5"/>
+  <use xlink:href="#helfer" transform="translate(454 46) scale(1.08)"/>
+  <g transform="rotate(-5 599 108)" stroke-linecap="round">
+    <rect x="553" y="62" width="88" height="97" rx="6" fill="white" stroke="#67378b" stroke-width="3"/>
+    <rect x="576" y="56" width="42" height="13" rx="4" fill="#67378b"/>
+    <path d="M572 91h48" stroke="#cfbed9" stroke-width="3"/>
+    <path d="M580 106v28m14-28v28m14-28v28" stroke="#67378b" stroke-width="4"/>
+  </g>
+</svg>
