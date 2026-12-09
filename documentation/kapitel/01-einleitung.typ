@@ -1,3 +1,4 @@
+#import "../theme.typ": note
 = Einleitung
 
 Elixir ist eine funktionale Programmiersprache, die von José Valim
@@ -30,7 +31,7 @@ Damit profitiert die vergleichsweise junge Sprache Elixir von einer jahrzehntela
 
   [*Entscheidungen*],
   [• Pattern Matching @patternMatching \
-    • keine Schleifen, aber Rekursion oder `Enum` @enum],
+    • keine Schleifen, aber Rekursion oder `Enumerables` @enum],
 
   [*Datenstrukturen*], [Listen, Tupel, Maps, Keyword-Listen, Structs],
 
@@ -44,17 +45,11 @@ Damit profitiert die vergleichsweise junge Sprache Elixir von einer jahrzehntela
 )
 
 #v(1em)
-#block(
-  width: 100%,
-  inset: 12pt,
-  radius: 6pt,
-  fill: rgb("#8847b9").lighten(90%),
-  stroke: (left: 4pt + rgb("#8847b9")),
-)[
+#note[
   #text(weight: "bold", fill: rgb("#8847b9"))[🎬 Filmfigur: Die Minions]
   #v(0.3em)
   Tausende kleine, unabhängige Helfer, die nur durch Rufen miteinander reden.
-  Ein einzelner Minion ist nicht sehr stark, durch ihre schiere Anzahl werden sie aber extrem Leistungsfähig.
+  Ein einzelner Minion ist nicht sehr stark, durch ihre schiere Anzahl werden sie aber extrem leistungsfähig.
   Fällt einer um, macht der Rest weiter.
   #v(0.3em)
   #text(size: 0.9em, style: "italic")[→ Elixir-Prozesse im Actor Model @actor]

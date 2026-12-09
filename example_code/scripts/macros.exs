@@ -15,7 +15,7 @@ defmodule MyMacro do
     end
   end
 
-  # Macro Beispiel: Ausführen wenn die Bedinung nicht wahr ist
+  # Macro Beispiel: Ausführen wenn die Bedingung nicht wahr ist
   defmacro my_unless(condition, do: block) do
     quote do
       if !unquote(condition), do: unquote(block)
@@ -30,6 +30,7 @@ end
 
 # Demo Programm
 defmodule Demo do
+  # nur das Macro braucht das
   require MyMacro
 
   def run do

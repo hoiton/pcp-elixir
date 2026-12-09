@@ -1,3 +1,5 @@
+#import "../theme.typ": note
+
 #pagebreak()
 = Fokuspunkte
 // Hauptteil: Die Sprache vorstellen (eure 3 bis 7 Fokuspunkte, inkl. Verweise auf euren Demo-Code)
@@ -62,24 +64,46 @@ Beide Sprachen sind funktional, dynamisch typisiert und auf nebenläufige, fehle
   table.header([*Eigenschaft*], [*Elixir*], [*Erlang*]),
   [Entwicklungsbeginn], [2011], [1986],
   [Syntax], [Ruby-inspiriert], [Prolog-inspiriert],
-  [Metaprogrammierung], [Makros], [Parse Transforms],
+  [Metaprogrammierung], [Macros], [Parse Transforms],
   [Build-Tool], [Mix], [Rebar3],
   [Paketverwaltung], [Hex], [Hex],
   [Pipe-Operator], [✅], [❌],
 )
 
 Elixir bietet eine modernere Syntax sowie zusätzliche Sprachkonstrukte
-wie den Pipe-Operator und Makros.
+wie den Pipe-Operator (`|>` verschachtelte Funktionsaufrufe als lesbare Kette schreiben) und Macros @macros.
 
 Beide Sprachen sind interoperabel. Elixir kann Erlang-Module direkt
 nutzen und profitiert dadurch von dessen bewährtem Ökosystem
 und dem OTP-Framework.
 
+
+== Pattern Matching <patternMatching>
+In Elixir ist `=` der Match-Operator. Eine Variable kann nur auf der linken Seite von `=` gebunden werden.
+Für das pattern matching wird kein switch wie in java benötigt. Klauseln werden von oben anch unten abgearbeitet. Im Skript unter `example_code/scripts/pattern_matching.exs` kann das pattern matching anhand eines Bestellbeispiels nachvollzogen werden.
+
+== Enumerables and Streams <enum>
+
+Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen sind *eager*. Die meisten Funktionen erwarten ein enumberable und returnen eine list.
+
+- Beispiel Enumerables: maps, lists, ranges (z.B. `1..10`)
+- Beispiel Funktionen: map, filter, sum
+
+Als Alternative zum Modul Enum bietet Elixir das Modul Stream für *lazy* Operationen. Streams ist selber auch ein Enumerable. Viele Funktionen wie map und filter gibt es auch in Stream.
+
+Im Skript `example_code/scripts/enumerables_streams.exs` sind Enums und Streams abgebildet.
+
+Asynchrone Tasks können mit `Task.async_stream` ausgeführt werden.
+```elixir
+1..5
+|> Task.async_stream(fn x -> Process.sleep(1000); x * 2 end)
+|> Enum.map(fn {:ok, wert} -> wert end)   # [2, 4, 6, 8, 10]
+```
+
 == Comprehensions und `into`-Option
 
 Comprehensions kombinieren Operationen wie `Enum.map`,
-`Enum.filter` und `Enum.flat_map`. Sie werden eager ausgewertet
-und liefern standardmässig eine Liste.
+`Enum.filter` und `Enum.flat_map`.
 
 ```elixir
 for n <- 1..6, rem(n, 2) == 0, do: n * n
@@ -104,34 +128,10 @@ for n <- 1..6, rem(n, 2) == 0, into: %{} do: {n, n * n}
 # %{2 => 4, 4 => 16, 6 => 36}
 ```
 
-#pagebreak()
-== Pattern Matching <patternMatching>
-In Elixir ist `=` der Match-Operator. Eine Variable kann nur auf der linken Seite von `=` gebunden werden.
-Für das pattern matching wird kein switch wie in java benötigt. Klauseln werden von oben anch unten abgearbeitet. Im Skript unter `example_code/scripts/pattern_matching.exs` kann das pattern matching anhand eines Bestellbeispiels nachvollzogen werden.
+== Macros and Quotes <macros>
+Macros in Elixir sind Funktionen, die zur Compile-Zeit ausgeführt werden. Sie transformieren den Abstract Syntax Tree (AST) des Codes, bevor der eigentliche Bytecode erzeugt wird. Normale Funktionen nehmen zur Laufzeit Werte entgegen, Macros nehmen Code (AST) entgegen und geben neuen Code (AST) zurück. In Elixir sind viele Sprachkonstrukte (wie if, unless, def, defmodule,...) als Macros geschrieben. Entwickler:innen können so eigene Sprachkonstrukte bauen und die Sprache an ihre Domäne anpassen.
 
-== Enumerables and Streams <enum>
-
-Das Enum-Modul bietet eine Vielzahl von Funktionen zum Transformieren, Sortieren, Gruppieren, Filtern und Abrufen von Elementen aus Enumerables. Alle Funktinen sind *eager*. Die meisten Funktionen erwarten ein enumberable und returnen eine list.
-
-- Beispiel Enumerables: maps, lists, ranges (z.B. `1..10`)
-- Beispiel Funktionen: map, filter, sum
-
-Als Alternative zum Modul Enum bietet Elixir das Modul Stream für *lazy* Operationen. Streams ist selber auch ein Enumerable. Viele Funktionen wie map und filter gibt es auch in Stream.
-
-Im Skript `example_code/scripts/enumerables_streams.exs` sind Enumerables und Streams abgebildet. 
-
-Asynchrone Tasks können mit `Task.async_stream` ausgeführt werden. 
-```elixir
-1..5
-|> Task.async_stream(fn x -> Process.sleep(1000); x * 2 end)
-|> Enum.map(fn {:ok, wert} -> wert end)   # [2, 4, 6, 8, 10]
-```
-== Macros and Quotes
-Macros laufen beim Kompilieren, bekommen Code als Eingabe und geben neuen Code zurück. Dieser neue Code wird im Programm ausgeführt. Gemäss Elixir Dokumentation soll die Macros-Programmierung nur als letzte Möglichkeit gewählt werden.
-
-In Elixir sind viele Funktionen in Elixir geschrieben und oft auch als Macros. Das bedeutet, dass Entwickler:innen die Sprache an ihre Domäne anpassen können.
-
-Elixir übersetzt intern jeden Code in eine interne Baumstruktur. Ein Funktionsaufruf wird zu einem Tupel mit drei Elementen (es gibt Ausnahmen, die hier nicht weiter beschrieben werden).
+Jeder Ausdruck im AST ist ein Tupel mit drei Elementen (es gibt Ausnahmen, die hier nicht weiter beschrieben werden):
 
 ```ex
 {:sum, [], [1, 2, 3]}
@@ -140,14 +140,14 @@ Elixir übersetzt intern jeden Code in eine interne Baumstruktur. Ein Funktionsa
 #  └── der Funktionsname als Atom
 ```
 
-=== Quote und unquote
+Quote und unquote sind die Grundlage für Macros. Quoting liefert die interne Struktur eines Stücks Elixir-Codes (AST). Mit unquoting innerhalb eines quote-Blocks kann man einen Wert in gequoteten Code dynamisch einsetzen. Um zum Beispiel eine Variable "name" in einem Macro zu setzen, muss man unquote verwenden. Ohne unquote würde im erzeugten Code nur der Variablenname stehen, nicht ihr Wert.
 
-Quote und unquote sind die Grundlage für Macros. Quoting liefert die interne Struktur eines Stück Elixir Codes. Mit unquoting kann man einen Wert in gequoteten Code einsetzen. In Quote wird nichts ausgewertet, mit unquote sagt man quasi "nimm den Wert".
+Ein Macro wird mit `defmacro` definiert und wie eine normale Funktion aufgerufen, aber der Aufruf wird beim Kompilieren durch den erzeugten AST ersetzt.
 
-=== Beispielcode
-Im Script `example_code/scripts/macros.exs`
+Typische Einsatzgebiete:
+- Boilerplate reduzieren
+- Compile-Zeit-Prüfung oder Code-Generierung: Wenn zum Beispiel Strukturen oder Funktionen schon beim Kompilieren aus Konfigurationen oder Daten erzeugt werden sollen
+- Debugging-Hilfen: Ausdrücke abfangen, bevor sie ausgewertet werden
 
-
-
-
+Im Script `example_code/scripts/macros.exs` kann man eine Beispielanwendung von Macros sehen. Gemäss Elixir Dokumentation sollen Macros nur eingesetzt werden, wenn es keine andere Möglichkeit gibt. In Java und `C#` gibt es nichts direkt Vergleichbares. Am nächsten kommen Annotation Processors (Java) bzw. Source Generators (`C#`).
 

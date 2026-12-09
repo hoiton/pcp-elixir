@@ -94,10 +94,10 @@ Für die Stimmenzählung wird ein eigener Prozess (Actor) gestartet.
 )
 
 == Macros
-- Sprache an die Domäne anpassen
-- Ausführung der Macros beim Kompilieren
-- Viele Elixir-Sprachkonstrukte als Macros implementiert
-- Macroprogrammierung nur als letzte Möglichkeit
+- Erweiterung der Sprache für eigene Domänen
+- Nehmen Code (AST) entgegen und erzeugen neuen Code (AST) beim Kompilieren
+- Basis vieler Sprachkonstrukte (`if`, `unless`, `def`, `defmodule`)
+- Nur einsetzen, wenn normale Funktionen nicht ausreichen
 
 
 #demo("macros")
@@ -109,7 +109,7 @@ Für die Stimmenzählung wird ein eigener Prozess (Actor) gestartet.
 - Besonders für nebenläufige Systeme geeignet
 - Actor Model mit leichtgewichtigen Prozessen
   - Skalierbarkeit und Fehlertoleranz
-- Makros bieten Flexibilität, können aber
+- Macros bieten Flexibilität, können aber
   die Lesbarkeit erschweren
 
 == Persönliches Fazit: Laura
@@ -117,8 +117,8 @@ Für die Stimmenzählung wird ein eigener Prozess (Actor) gestartet.
 - Anfangs ungewohnte Syntax
 - Einfach nach Verständnis der Grundlagen
 - Viele Ähnlichkeiten zu Clojure
-- Interessantes Konzept von Makros
-- Praktischer Einsatz von Makros noch unklar
+- Interessantes Konzept von Macros
+- Praktischer Einsatz von Macros noch unklar
 
 == Persönliches Fazit: Tim
 

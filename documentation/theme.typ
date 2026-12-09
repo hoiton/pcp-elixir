@@ -1,3 +1,22 @@
+// ─── Hinweisbox ───
+// Verwendung: #note(title: [Pipe-Operator])[Text ... ```ex code```]
+#let note(title: none, accent: rgb("#8847b9"), body) = {
+  block(
+    width: 100%,
+    inset: (left: 12pt, right: 10pt, y: 10pt),
+    radius: (right: 4pt),
+    fill: accent.lighten(92%),
+    stroke: (left: 3pt + accent),
+    breakable: false,
+  )[
+    #if title != none {
+      text(fill: accent, weight: "bold")[Hinweis: #title]
+      v(0.3em)
+    }
+    #body
+  ]
+}
+
 #let doku(
   title: [Titel],
   subtitle: [Untertitel],
