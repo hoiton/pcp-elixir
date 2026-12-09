@@ -2,12 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Fokuspunkte – Live-Abstimmung",
+      "name": "Fokuspunkte: Live-Abstimmung",
       "type": "mix_task",
       "request": "launch",
       "projectDir": "${workspaceFolder}/example_code",
       "task": "run",
-      "taskArgs": ["scripts/live_abstimmung.exs"]
+      "taskArgs": [
+        "scripts/live_abstimmung.exs"
+      ]
     }
   ]
 }
